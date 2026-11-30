@@ -1,0 +1,32 @@
+site_name: F1 Dashboard
+site_description: Documentação técnica do F1 Dashboard e integração com OpenF1.
+site_author: Dev Team
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    - scheme: default
+      primary: red
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: Mudar para modo escuro
+    - scheme: slate
+      primary: red
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: Mudar para modo claro
+  features:
+    - content.code.copy
+    - navigation.expand
+    - search.suggest
+
+plugins:
+  - search
+
+nav:
+  - Início: index.md
+  - Arquitetura do Sistema: arquitetura.md
+  - Guia da API OpenF1: api_openf1.md
+  - Guia de Desenvolvimento: desenvolvimento.md
