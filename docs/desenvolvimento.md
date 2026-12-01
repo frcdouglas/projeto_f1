@@ -84,3 +84,15 @@ Para gerar a build estática da documentação (pasta `site/`):
 ```bash
 poetry run mkdocs build
 ```
+
+---
+
+## ⚙️ Integração Contínua (GitHub Actions)
+
+A pipeline de CI em `.github/workflows/ci.yml` valida automaticamente cada alteração nas branches `main` e `dev` (via `push`, `pull_request` ou disparo manual `workflow_dispatch`), utilizando a action composta `.github/actions/setup-poetry-env` com cache do ambiente `.venv`:
+
+| Job | Verificações executadas |
+| :--- | :--- |
+| **Lint, Format & Lockfile** | `poetry check --lock`, `poetry run ruff check . --output-format=github` e `poetry run ruff format . --check --diff` |
+| **Tests & Coverage** | `poetry run pytest --cov-report=xml` (cobertura mínima de 50%) e upload dos artefatos `htmlcov/` e `coverage.xml` |
+| **Docs Build (MkDocs)** | `poetry run mkdocs build --strict` |

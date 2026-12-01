@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  quality:
+    name: Lint, Format & Lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python and Poetry environment
+        uses: ./.github/actions/setup-poetry-env
+
+      - name: Validate Poetry lockfile
+        run: poetry check --lock
+
+      - name: Run Ruff linter
+        run: poetry run ruff check . --output-format=github
+
+      - name: Check Ruff formatting
+        run: poetry run ruff format . --check --diff
+
+  test:
+    name: Tests & Coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python and Poetry environment
+        uses: ./.github/actions/setup-poetry-env
+
+      - name: Run unit tests with coverage
+        run: poetry run pytest --cov-report=xml
+
+      - name: Upload coverage report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: |
+            htmlcov/
+            coverage.xml
+          retention-days: 14
+          if-no-files-found: warn
+
+  docs:
+    name: Docs Build (MkDocs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python and Poetry environment
+        uses: ./.github/actions/setup-poetry-env
+
+      - name: Build MkDocs documentation
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: poetry run mkdocs build --strict

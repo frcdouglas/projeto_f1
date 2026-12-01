@@ -1,0 +1,51 @@
+name: Setup Python and Poetry environment
+description: Configures Python from .python-version, installs Poetry 2.x, restores the .venv cache, and installs project dependencies.
+
+inputs:
+  python-version-file:
+    description: Path to the file specifying the Python version
+    required: false
+    default: ".python-version"
+  poetry-version:
+    description: Poetry version to install via pipx
+    required: false
+    default: "2.5.2"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      id: setup-python
+      uses: actions/setup-python@v7
+      with:
+        python-version-file: ${{ inputs.python-version-file }}
+
+    - name: Install Poetry
+      shell: bash
+      run: |
+        pipx install --force "poetry==${{ inputs.poetry-version }}"
+        if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+        fi
+        poetry --version
+
+    - name: Cache Poetry virtual environment
+      id: cache-venv
+      uses: actions/cache@v6
+      with:
+        path: .venv
+        key: venv-${{ runner.os }}-py${{ steps.setup-python.outputs.python-version }}-poetry${{ inputs.poetry-version }}-${{ hashFiles('poetry.lock') }}
+        restore-keys: |
+          venv-${{ runner.os }}-py${{ steps.setup-python.outputs.python-version }}-poetry${{ inputs.poetry-version }}-
+
+    - name: Sync dependencies from lockfile
+      if: steps.cache-venv.outputs.cache-hit != 'true'
+      shell: bash
+      run: poetry sync --no-interaction --no-root
+
+    - name: Install root package
+      shell: bash
+      run: |
+        poetry install --no-interaction --only-root
+        poetry run python --version

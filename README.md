@@ -1,5 +1,7 @@
 # F1 Dashboard
 
+[![CI](https://github.com/frcdouglas/projeto_f1/actions/workflows/ci.yml/badge.svg)](https://github.com/frcdouglas/projeto_f1/actions/workflows/ci.yml)
+
 Dashboard interativo de Fórmula 1 desenvolvido com **Streamlit**, exibindo o **Top 5 voltas mais rápidas por circuito** utilizando dados da API aberta **OpenF1**.
 
 Este projeto foi estruturado seguindo rigorosos padrões de engenharia de software: arquitetura em camadas (`src/` layout), validação estrita com Pydantic v2, testes unitários automatizados com cobertura $\ge 50\%$, linting com Ruff e documentação gerada via MkDocs Material.
@@ -146,3 +148,13 @@ Gerar a build estática da documentação:
 ```bash
 poetry run mkdocs build
 ```
+
+---
+
+## ⚙️ Integração Contínua (GitHub Actions)
+
+O pipeline de CI está definido em `.github/workflows/ci.yml` (reutilizando a action composta `.github/actions/setup-poetry-env`) e executa automaticamente em `push` e `pull_request` nas branches `main` e `dev`, além de disparo manual (`workflow_dispatch`):
+
+* **Lint, Format & Lockfile:** valida `poetry check --lock`, `ruff check .` (com anotações no GitHub) e `ruff format . --check`.
+* **Tests & Coverage:** executa `pytest` exigindo cobertura mínima de 50% em `src/projeto_f1` e publica o relatório (`htmlcov/` e `coverage.xml`) como artefato.
+* **Docs Build (MkDocs):** valida a build estática da documentação com `mkdocs build --strict`.
