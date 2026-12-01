@@ -11,7 +11,7 @@ from projeto_f1.ingestion.client import OpenF1Client
 from projeto_f1.ingestion.exceptions import OpenF1BaseError
 from projeto_f1.processing.formatters import format_speed
 from projeto_f1.processing.ranking import calculate_top_laps
-from projeto_f1.utils.config import AVAILABLE_YEARS, PAGE_ICON, PAGE_TITLE
+from projeto_f1.utils.config import PAGE_ICON, PAGE_TITLE, get_available_years
 from projeto_f1.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -228,7 +228,8 @@ def main() -> None:
     # 1. Filtros da Barra Lateral
     st.sidebar.header("🔍 Filtros de Consulta")
 
-    selected_year = st.sidebar.selectbox("Temporada (Ano)", AVAILABLE_YEARS, index=0)
+    available_years = get_available_years()
+    selected_year = st.sidebar.selectbox("Temporada (Ano)", available_years, index=0)
 
     try:
         with st.spinner("Carregando Grandes Prêmios da temporada..."):
