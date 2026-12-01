@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentação técnica do F1 Dashboard e integração com OpenF1.">
+        <meta name="description" content="Documentação técnica e funcional do F1 Dashboard com Streamlit, OpenF1 e GitHub Actions.">
       
       
-        <meta name="author" content="Dev Team">
+        <meta name="author" content="Douglas' Analytics">
       
       
       
-        <link rel="prev" href="..">
+        <link rel="prev" href="../dashboard/">
       
       
         <link rel="next" href="../api_openf1/">
@@ -27,7 +27,7 @@
     
     
       
-        <title>Arquitetura do Sistema - F1 Dashboard</title>
+        <title>Arquitetura - F1 Dashboard</title>
       
     
     
@@ -69,7 +69,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="red" data-md-color-accent="red">
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="red" data-md-color-accent="red">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -92,12 +92,12 @@
 
   
 
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
     <a href=".." title="F1 Dashboard" class="md-header__button md-logo" aria-label="F1 Dashboard" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.4 6H20v10h-7l-.4-2H7v7H5V4h9zm-.4 8h2v-2h2v-2h-2V8h-2v2l-1-2V6h-2v2H9V6H7v2h2v2H7v2h2v-2h2v2h2v-2l1 2zm-3-4V8h2v2zm3 0h2v2h-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -114,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Arquitetura do Sistema
+              Arquitetura
             
           </span>
         </div>
@@ -127,20 +127,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="red" data-md-color-accent="red"  aria-label="Mudar para modo escuro"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="red" data-md-color-accent="red"  aria-label="Mudar para modo claro"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Mudar para modo escuro" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      <label class="md-header__button md-icon" title="Mudar para modo claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="red" data-md-color-accent="red"  aria-label="Mudar para modo claro"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="red" data-md-color-accent="red"  aria-label="Mudar para modo escuro"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Mudar para modo claro" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      <label class="md-header__button md-icon" title="Mudar para modo escuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
   
@@ -171,6 +171,11 @@
       </label>
       <nav class="md-search__options" aria-label="Pesquisar">
         
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Compartilhar" aria-label="Compartilhar" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
         <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
@@ -195,15 +200,133 @@
       
     
     
+      <div class="md-header__source">
+        <a href="https://github.com/frcdouglas/projeto_f1" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    frcdouglas/projeto_f1
+  </div>
+</a>
+      </div>
+    
   </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../dashboard/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Guia do Dashboard
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Arquitetura
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api_openf1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Integração OpenF1
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../desenvolvimento/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Desenvolvimento & CI
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
   
 </header>
     
     <div class="md-container" data-md-component="container">
       
       
-        
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -217,17 +340,31 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="F1 Dashboard" class="md-nav__button md-logo" aria-label="F1 Dashboard" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.4 6H20v10h-7l-.4-2H7v7H5V4h9zm-.4 8h2v-2h2v-2h-2V8h-2v2l-1-2V6h-2v2H9V6H7v2h2v2H7v2h2v-2h2v2h2v-2l1 2zm-3-4V8h2v2zm3 0h2v2h-2z"/></svg>
 
     </a>
     F1 Dashboard
   </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/frcdouglas/projeto_f1" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    frcdouglas/projeto_f1
+  </div>
+</a>
+    </div>
   
   <ul class="md-nav__list" data-md-scrollfix>
     
@@ -246,6 +383,33 @@
     
   
     Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia do Dashboard
   
 
     
@@ -281,7 +445,7 @@
   <span class="md-ellipsis">
     
   
-    Arquitetura do Sistema
+    Arquitetura
   
 
     
@@ -299,7 +463,7 @@
   <span class="md-ellipsis">
     
   
-    Arquitetura do Sistema
+    Arquitetura
   
 
     
@@ -325,10 +489,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#estrutura-em-camadas" class="md-nav__link">
+  <a href="#diagrama-de-arquitetura" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🏗️ Estrutura em Camadas
+        Diagrama de Arquitetura
       
     </span>
   </a>
@@ -336,63 +500,35 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#detalhamento-dos-modulos" class="md-nav__link">
+  <a href="#fluxo-de-carregamento-e-cache" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🧩 Detalhamento dos Módulos
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🧩 Detalhamento dos Módulos">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-camada-de-dominio-domain" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Camada de Domínio (domain/)
+        Fluxo de Carregamento e Cache
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#2-camada-de-ingestao-ingestion" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#estrutura-de-diretorios" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Camada de Ingestão (ingestion/)
+        Estrutura de Diretórios
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#3-camada-de-processamento-processing" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#decisoes-arquiteturais" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Camada de Processamento (processing/)
+        Decisões Arquiteturais
       
     </span>
   </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-camada-de-apresentacao-dashboardpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Camada de Apresentação (dashboard.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -418,7 +554,7 @@
   <span class="md-ellipsis">
     
   
-    Guia da API OpenF1
+    Integração OpenF1
   
 
     
@@ -445,7 +581,7 @@
   <span class="md-ellipsis">
     
   
-    Guia de Desenvolvimento
+    Desenvolvimento & CI
   
 
     
@@ -485,10 +621,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#estrutura-em-camadas" class="md-nav__link">
+  <a href="#diagrama-de-arquitetura" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🏗️ Estrutura em Camadas
+        Diagrama de Arquitetura
       
     </span>
   </a>
@@ -496,63 +632,35 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#detalhamento-dos-modulos" class="md-nav__link">
+  <a href="#fluxo-de-carregamento-e-cache" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🧩 Detalhamento dos Módulos
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🧩 Detalhamento dos Módulos">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-camada-de-dominio-domain" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Camada de Domínio (domain/)
+        Fluxo de Carregamento e Cache
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#2-camada-de-ingestao-ingestion" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#estrutura-de-diretorios" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Camada de Ingestão (ingestion/)
+        Estrutura de Diretórios
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#3-camada-de-processamento-processing" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#decisoes-arquiteturais" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Camada de Processamento (processing/)
+        Decisões Arquiteturais
       
     </span>
   </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-camada-de-apresentacao-dashboardpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Camada de Apresentação (dashboard.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -572,44 +680,108 @@
                   
 
 
+  
+  
 
-<h1 id="arquitetura-do-sistema">Arquitetura do Sistema</h1>
-<p>O <strong>F1 Dashboard</strong> foi concebido sob princípios de arquitetura limpa e modular com o layout canônico <code>src/</code>, garantindo separação de responsabilidades entre ingestão, modelo de domínio, regras de negócio e camada de visualização.</p>
+
+<h1 id="arquitetura-do-sistema">Arquitetura do Sistema<a class="headerlink" href="#arquitetura-do-sistema" title="Permanent link">&para;</a></h1>
+<p>O <strong>F1 Dashboard</strong> segue uma arquitetura limpa em camadas com o layout canônico <code>src/</code>, desacoplando ingestão HTTP, validação de domínio, regras de negócio analíticas e renderização Streamlit.</p>
 <hr />
-<h2 id="estrutura-em-camadas">🏗️ Estrutura em Camadas</h2>
-<pre><code class="language-text">src/projeto_f1/
-├── domain/        # Camada de Entidades e Validação (Pydantic v2)
-├── ingestion/     # Camada de Integração HTTP e Consumo da API OpenF1
-├── processing/    # Camada de Negócio (Saneamento, Ranking e Formatação)
-├── utils/         # Configurações globais, constantes e logging
-└── dashboard.py   # Camada de Apresentação (Streamlit UI)
-</code></pre>
+<h2 id="diagrama-de-arquitetura">Diagrama de Arquitetura<a class="headerlink" href="#diagrama-de-arquitetura" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    API["API OpenF1 v1&lt;br/&gt;(HTTP / JSON)"] --&gt; ING["ingestion/&lt;br/&gt;OpenF1Client"]
+    ING --&gt; DOM["domain/&lt;br/&gt;Pydantic v2"]
+    DOM --&gt; PROC["processing/&lt;br/&gt;Regras de Negócio"]
+    UTILS["utils/&lt;br/&gt;Config, Logger &amp;&lt;br/&gt;Nacionalidades"] --&gt; PROC
+    UTILS --&gt; UI["ui/&lt;br/&gt;Páginas, Builders &amp;&lt;br/&gt;Data Loaders"]
+    PROC --&gt; UI
+    UI --&gt; APP["dashboard.py&lt;br/&gt;Streamlit Multipage"]
+    FLAG["FlagCDN&lt;br/&gt;(PNG Flags)"] --&gt; UI</code></pre>
 <hr />
-<h2 id="detalhamento-dos-modulos">🧩 Detalhamento dos Módulos</h2>
-<h3 id="1-camada-de-dominio-domain">1. Camada de Domínio (<code>domain/</code>)</h3>
-<p>Modela os contratos de dados provenientes da OpenF1 utilizando <strong>Pydantic v2</strong>:
-- <code>Meeting</code>: Grandes Prêmios e testes, incluindo identificadores de circuito, datas e país.
-- <code>Session</code>: Sessões de pista (Treinos Livres, Classificação, Sprint e Corrida).
-- <code>Driver</code>: Pilotos inscritos, números oficiais, siglas e cores normalizadas em hexadecimal CSS (<code>#RRGGBB</code>).
-- <code>Lap</code>: Voltas registradas, tempos totais, durações parciais por setor e velocidades nos intermediários.
-- <code>EnrichedLap</code>: Modelo composto que agrega uma volta válida aos dados do piloto, posições relativas e formatação de cronômetro.</p>
-<h3 id="2-camada-de-ingestao-ingestion">2. Camada de Ingestão (<code>ingestion/</code>)</h3>
-<ul>
-<li><code>OpenF1Client</code>: Cliente síncrono baseado em <code>httpx</code> com tratamento de timeouts, falhas de conectividade e validação automática de respostas HTTP.</li>
-<li><code>exceptions.py</code>: Hierarquia tipada com <code>OpenF1BaseError</code>, <code>OpenF1APIError</code> e <code>OpenF1ConnectionError</code>.</li>
-</ul>
-<h3 id="3-camada-de-processamento-processing">3. Camada de Processamento (<code>processing/</code>)</h3>
-<ul>
-<li><code>filters.py</code>: Isola as regras esportivas de saneamento — exclusão de voltas de saída dos boxes (<code>is_pit_out_lap == True</code>) e voltas deletadas ou incompletas (<code>lap_duration is None</code> ou <code>&lt;= 0</code>).</li>
-<li><code>ranking.py</code>: Ordenação estrita das voltas válidas em ordem crescente de tempo e geração do Top 5, com suporte à desduplicação por piloto.</li>
-<li><code>formatters.py</code>: Conversão de tempos em segundos para o formato oficial de cronômetro (<code>M:SS.mmm</code>), cálculo de deltas em relação ao líder (<code>+0.125s</code> ou <code>LÍDER</code>) e formatação de velocidades em km/h.</li>
-</ul>
-<h3 id="4-camada-de-apresentacao-dashboardpy">4. Camada de Apresentação (<code>dashboard.py</code>)</h3>
-<ul>
-<li>Aplicação interativa em <strong>Streamlit</strong> com barra lateral hierárquica (Ano $\to$ Grande Prêmio $\to$ Sessão).</li>
-<li>Cache estratégico de consultas utilizando <code>@st.cache_data(ttl=3600)</code>.</li>
-<li>Cards de telemetria estilizados com as cores oficiais das escuderias e gráfico comparativo de setores.</li>
-</ul>
+<h2 id="fluxo-de-carregamento-e-cache">Fluxo de Carregamento e Cache<a class="headerlink" href="#fluxo-de-carregamento-e-cache" title="Permanent link">&para;</a></h2>
+<p>Para evitar estouro do rate limit da API OpenF1 e garantir resposta rápida ao alternar entre páginas, o carregamento é dividido em pacotes cacheados via <code>@st.cache_data(ttl=3600)</code>:</p>
+<pre class="mermaid"><code>sequenceDiagram
+    actor User as Usuário
+    participant App as Streamlit UI
+    participant Cache as data_loader (TTL 1h)
+    participant API as OpenF1 API
+
+    User-&gt;&gt;App: Seleciona Temporada (ex.: 2026)
+    App-&gt;&gt;Cache: load_season_bundle(year)
+    Cache-&gt;&gt;API: GET /meetings?year=2026
+    Cache-&gt;&gt;API: GET /sessions?year=2026
+    Cache-&gt;&gt;API: GET /session_result?meeting_key&gt;=min&amp;meeting_key&lt;=max
+    Cache-&gt;&gt;API: GET /drivers?meeting_key&gt;=min&amp;meeting_key&lt;=max
+    Cache--&gt;&gt;App: SeasonBundle (meetings, sessions, results, drivers)
+
+    alt Página 1 — Última Corrida
+        App-&gt;&gt;Cache: load_race_details(race_sk, meeting_key, quali_sk)
+        Cache-&gt;&gt;API: /session_result, /starting_grid, /laps, /pit, /championship_drivers
+        Cache--&gt;&gt;App: RaceDetailsBundle
+    else Página 2 — Resumo da Temporada
+        App-&gt;&gt;Cache: load_championship_standings_data(latest_race_sk)
+        Cache-&gt;&gt;API: GET /championship_drivers?session_key=latest_race_sk
+        Cache--&gt;&gt;App: Standings + GP Winners (sem requisições extras)
+    else Página 3 — Voltas Mais Rápidas
+        App-&gt;&gt;Cache: load_race_fastest_lap(session_key) por GP (cache individual)
+        Cache-&gt;&gt;API: GET /laps?session_key=...&amp;is_pit_out_lap=false
+        Cache--&gt;&gt;App: Melhor volta válida por GP (Qualifying/Practice já em SeasonBundle)
+    end</code></pre>
+<hr />
+<h2 id="estrutura-de-diretorios">Estrutura de Diretórios<a class="headerlink" href="#estrutura-de-diretorios" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>projeto_F1/
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── .github/
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   ├── actions/setup-poetry-env/action.yml   # Action composta de setup Python/Poetry + cache
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   └── workflows/ci.yml                      # Pipeline de CI (quality, test, docs)
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── docs/                                     # Documentação técnica MkDocs Material
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── src/projeto_f1/
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── dashboard.py                          # Entry point multipágina (st.navigation)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   ├── domain/
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   │   ├── meeting.py                        # Modelo Meeting (com is_cancelled e country_flag)
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   │   ├── session.py                        # Modelo Session (com is_cancelled)
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   │   ├── driver.py                         # Modelo Driver (normalização de cor #RRGGBB)
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   │   ├── lap.py                            # Modelos Lap e EnrichedLap
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   │   ├── results.py                        # SessionResult, StartingGridEntry, PitStop, ChampionshipDriver
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   │   └── analytics.py                      # Modelos agregados das 3 páginas (DriverIdentity, RaceSummary, etc.)
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   ├── ingestion/
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│   │   ├── client.py                         # OpenF1Client com throttling, retry 429 e range filters
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│   │   └── exceptions.py                     # OpenF1BaseError, OpenF1APIError, OpenF1ConnectionError
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│   ├── processing/
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   │   ├── filters.py                        # Saneamento de voltas válidas (sem out-lap / nulos)
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│   │   ├── formatters.py                     # Cronômetro, duração de corrida, deltas, pit stops e datas
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│   │   ├── ranking.py                        # Cálculo de ranking Top N voltas
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│   │   ├── race_summary.py                   # Lógica da Página 1 (pódio, destaques, classificação e Top 5)
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│   │   ├── season_summary.py                 # Lógica da Página 2 (KPIs, campeonato e vencedores)
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│   │   └── fastest_laps.py                   # Lógica da Página 3 (GP, Classificação, Treino Livre e líder)
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>│   ├── ui/
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>│   │   ├── styles.py                         # CSS customizado, KPI cards e ImageColumn de bandeiras
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>│   │   ├── data_loader.py                    # Funções cacheadas de integração com OpenF1Client
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>│   │   ├── builders.py                       # Construtores puros de DataFrames e spec Vega-Lite
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>│   │   ├── page_last_race.py                 # Renderização da Página 1
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>│   │   ├── page_season.py                    # Renderização da Página 2
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>│   │   └── page_fastest_laps.py              # Renderização da Página 3
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>│   └── utils/
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>│       ├── config.py                         # Configurações globais e temporadas disponíveis
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>│       ├── logger.py                         # Logger estruturado
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>│       └── nationalities.py                  # Códigos FIA/ISO, URLs FlagCDN e fallback de pilotos 2023–2026
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>└── tests/
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>    ├── conftest.py                           # Fixtures compartilhadas
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>    └── unit/                                 # Testes unitários isolados (cobertura &gt; 72%)
+</code></pre></div>
+<hr />
+<h2 id="decisoes-arquiteturais">Decisões Arquiteturais<a class="headerlink" href="#decisoes-arquiteturais" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Separação estrita entre lógica e apresentação</p>
+<p>Toda regra de negócio (<code>processing/</code>) e construção de tabelas/especificações gráficas (<code>ui/builders.py</code>) é implementada em <strong>funções puras</strong>, sem dependência direta de execução do servidor Streamlit. Isso permite testar mais de 95% do domínio e processamento de forma determinística e instantânea no Pytest.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Consultas em lote e resiliência</p>
+<p>Em vez de fazer dezenas de chamadas sequenciais para montar a temporada, <code>load_season_bundle</code> utiliza operadores relacionais nativos da OpenF1 (<code>meeting_key&gt;=...&amp;meeting_key&lt;=...</code>) para baixar todos os resultados e pilotos da temporada em apenas <strong>2 chamadas HTTP</strong>. O <code>OpenF1Client</code> ainda aplica espaçamento mínimo e retentativa automática em caso de HTTP <code>429</code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Resolução de nacionalidade e bandeiras multiplataforma</p>
+<p>Como a API OpenF1 retorna <code>country_code = null</code> nas temporadas 2025 e 2026, e o Windows não renderiza emojis de bandeiras regionais em navegadores, <code>utils/nationalities.py</code> combina um registro curado de pilotos (2023–2026) com URLs PNG via <code>flagcdn.com</code> (<code>Access-Control-Allow-Origin: *</code>), garantindo bandeiras reais em HTML, tabelas e gráficos Vega-Lite.</p>
+</div>
 
 
 
@@ -627,12 +799,60 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
         
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../dashboard/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Guia do Dashboard">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Guia do Dashboard
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../api_openf1/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Integração OpenF1">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Integração OpenF1
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -659,7 +879,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.expand", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
