@@ -29,5 +29,12 @@ class Session(BaseModel):
     circuit_short_name: str | None = Field(
         default=None, description="Nome curto do circuito"
     )
+    country_code: str | None = Field(
+        default=None, description="Código de 3 letras do país sede"
+    )
     country_name: str | None = Field(default=None, description="Nome do país sede")
+    location: str | None = Field(default=None, description="Cidade/local do circuito")
     year: int | None = Field(default=None, description="Ano da temporada")
+    is_cancelled: bool = Field(
+        default=False, description="Indica se a sessão foi cancelada"
+    )

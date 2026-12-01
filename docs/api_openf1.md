@@ -1,44 +1,105 @@
-# Guia da API OpenF1
+# Integração com a API OpenF1
 
-A **API OpenF1** (`https://openf1.org/docs/#api-endpoints`) disponibiliza dados públicos e abertos de cronometragem e telemetria da Fórmula 1 em formato JSON.
-
----
-
-## 🌐 Características Gerais
-
-- **URL Base:** `https://api.openf1.org/v1`
-- **Autenticação:** Aberta (sem necessidade de chaves ou cabeçalhos de autorização).
-- **Cobertura:** Sessões oficiais a partir da temporada de 2023.
+A **API OpenF1** (`https://api.openf1.org/v1`) fornece dados abertos de cronometragem, resultados oficiais, paradas nos boxes, grid de largada e classificação do campeonato da Fórmula 1 a partir da temporada de **2023**.
 
 ---
 
-## 📌 Endpoints Utilizados no Projeto
+## Endpoints Consumidos
 
-### 1. `/meetings`
-Consulta os eventos da temporada:
-- **Parâmetros:** `year` (ex.: `2024`), `country_name` (ex.: `Brazil`).
-- **Campos Principais:** `meeting_key`, `meeting_name`, `circuit_short_name`, `country_name`, `date_start`.
-
-### 2. `/sessions`
-Consulta as sessões de pista pertencentes a um evento:
-- **Parâmetros:** `meeting_key`, `session_type` (`Practice`, `Qualifying`, `Race`, `Sprint`).
-- **Campos Principais:** `session_key`, `session_name`, `session_type`, `date_start`.
-
-### 3. `/drivers`
-Retorna os pilotos participantes de uma sessão:
-- **Parâmetros:** `session_key`.
-- **Campos Principais:** `driver_number`, `full_name`, `name_acronym`, `team_name`, `team_colour`, `headshot_url`.
-
-### 4. `/laps`
-Retorna as voltas registradas na sessão:
-- **Parâmetros:** `session_key`, `driver_number` (opcional).
-- **Campos Principais:** `lap_number`, `lap_duration`, `duration_sector_1`, `duration_sector_2`, `duration_sector_3`, `is_pit_out_lap`, `st_speed`.
+| # | Endpoint | Uso no Dashboard | Consultas Aplicadas |
+| :-: | :--- | :--- | :--- |
+| 1 | `/v1/meetings` | Calendário de GPs, país sede e flag de cancelamento | `?year=2026` |
+| 2 | `/v1/sessions` | Sessões da temporada (GP, Sprint, Classificação e Treinos) | `?year=2026` |
+| 3 | `/v1/drivers` | Metadados dos pilotos, fotos e cores das equipes | `?meeting_key>=...&meeting_key<=...` |
+| 4 | `/v1/session_result` | Classificação de corridas, vencedores e melhores tempos de Quali/FP | `?session_key=...` e `?meeting_key>=...&meeting_key<=...` |
+| 5 | `/v1/starting_grid` | Grid de largada oficial para cálculo de posições ganhas | `?session_key=<qualifying_key>` |
+| 6 | `/v1/pit` | Tempo de parada nos boxes para o destaque de pitstop mais rápido | `?session_key=<race_key>` |
+| 7 | `/v1/championship_drivers` | Top 5 na Página 1 e gráfico completo de pontuação na Página 2 | `?session_key=<race_key>` |
+| 8 | `/v1/laps` | Volta mais rápida e maior velocidade na corrida (Páginas 1 e 3) | `?session_key=<race_key>&is_pit_out_lap=false` |
 
 ---
 
-## 🛡️ Regras de Consumo e Boas Práticas
+## Exemplos de Payloads Reais
 
-1. **Filtro obrigatório por `session_key`:** Evita requisições globais com sobrecarga desnecessária na rede.
-2. **Saneamento de `lap_duration`:** A API retorna `null` para voltas que foram canceladas por limites de pista ou quando o carro recolheu para o pit lane.
-3. **Descarte de *Out-Laps*:** Voltas com `is_pit_out_lap == true` não representam ritmo de volta rápida real.
-4. **Cache em Memória:** Os dados de sessões já concluídas são imutáveis e cacheados localmente.
+=== "`/v1/session_result` (Corrida)"
+
+    ```json
+    {
+      "position": 1,
+      "driver_number": 12,
+      "number_of_laps": 57,
+      "points": 25.0,
+      "dnf": false,
+      "dns": false,
+      "dsq": false,
+      "duration": 5038.209,
+      "gap_to_leader": 0,
+      "meeting_key": 1301,
+      "session_key": 11428
+    }
+    ```
+
+=== "`/v1/session_result` (Classificação)"
+
+    ```json
+    {
+      "position": 1,
+      "driver_number": 1,
+      "number_of_laps": 24,
+      "dnf": false,
+      "dns": false,
+      "dsq": false,
+      "duration": [90.939, 89.207, 87.47],
+      "gap_to_leader": [0.0, 2.462, 0.0],
+      "meeting_key": 1299,
+      "session_key": 11408
+    }
+    ```
+
+=== "`/v1/pit`"
+
+    ```json
+    {
+      "date": "2026-11-29T16:16:38.053000+00:00",
+      "session_key": 11428,
+      "meeting_key": 1301,
+      "driver_number": 18,
+      "lap_number": 8,
+      "stop_duration": 2.1,
+      "lane_duration": 24.8,
+      "pit_duration": 24.8
+    }
+    ```
+
+=== "`/v1/championship_drivers`"
+
+    ```json
+    {
+      "meeting_key": 1301,
+      "session_key": 11428,
+      "driver_number": 12,
+      "position_start": 1,
+      "position_current": 1,
+      "points_start": 402.0,
+      "points_current": 427.0
+    }
+    ```
+
+---
+
+## Particularidades da API e Soluções Implementadas
+
+!!! warning "`/v1/starting_grid` é vinculado à sessão de Classificação (`Qualifying`)"
+    Consultar `starting_grid?session_key=<race_key>` retorna HTTP `404`. Em fins de semana com Sprint, consultar apenas por `meeting_key` retorna 44 linhas (grid da Sprint + grid do GP). Por isso, `find_qualifying_session()` localiza especificamente a sessão `session_name == "Qualifying"` do evento antes de consultar `/v1/starting_grid`.
+
+!!! warning "Posições não numéricas em `/v1/session_result`"
+    Em abandonos ou casos especiais, o campo `position` pode retornar strings como `"RT"` (*Retired*) em vez de `null`. O validador `SessionResult.normalize_position` converte com segurança qualquer valor não numérico para `None`.
+
+!!! warning "`country_code = null` nas temporadas 2025 e 2026"
+    A API passou a omitir `country_code` em `/v1/drivers` a partir de 2025. O módulo `utils/nationalities.py` aplica fallback hierárquico (`country_code` → nome completo normalizado → sigla de 3 letras) para resolver 100% dos pilotos de 2023 a 2026 com bandeira PNG e nome do país em português.
+
+!!! info "`stop_duration` vs `pit_duration` (2023 vs 2024–2026)"
+    Na temporada de 2023, `stop_duration` (tempo estacionário na troca de pneus) retorna `null`. O cálculo de pitstop mais rápido prioriza `stop_duration > 0` e realiza fallback automático para `pit_duration` / `lane_duration`, sinalizando claramente no card se a métrica é **Parada nos boxes** ou **Pit lane**.
+
+!!! tip "Rate Limit (`429`) e Cache"
+    O `OpenF1Client` aplica espaçamento mínimo configurável entre requisições (`API_MIN_REQUEST_INTERVAL = 0.35s`) e realiza retentativa automática com backoff ao receber `429 Too Many Requests`. Na camada de interface, todas as respostas são armazenadas com `@st.cache_data(ttl=3600)`.

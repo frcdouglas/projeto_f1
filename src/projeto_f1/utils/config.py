@@ -4,9 +4,11 @@ import os
 from datetime import date
 
 OPENF1_BASE_URL: str = os.getenv("OPENF1_BASE_URL", "https://api.openf1.org/v1")
-DEFAULT_TIMEOUT_SECONDS: float = float(os.getenv("DEFAULT_TIMEOUT_SECONDS", "15.0"))
+DEFAULT_TIMEOUT_SECONDS: float = float(os.getenv("DEFAULT_TIMEOUT_SECONDS", "20.0"))
+API_MIN_REQUEST_INTERVAL: float = float(os.getenv("API_MIN_REQUEST_INTERVAL", "0.35"))
+API_MAX_RETRIES: int = int(os.getenv("API_MAX_RETRIES", "3"))
 OPENF1_FIRST_YEAR: int = 2023
-PAGE_TITLE: str = "F1 Dashboard - Top 5 Voltas Mais Rápidas"
+PAGE_TITLE: str = "F1 Dashboard — Temporada, Corridas & Voltas Rápidas"
 PAGE_ICON: str = "🏎️"
 
 

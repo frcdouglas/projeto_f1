@@ -2,87 +2,68 @@
 
 [![CI](https://github.com/frcdouglas/projeto_f1/actions/workflows/ci.yml/badge.svg)](https://github.com/frcdouglas/projeto_f1/actions/workflows/ci.yml)
 
-Dashboard interativo de Fórmula 1 desenvolvido com **Streamlit**, exibindo o **Top 5 voltas mais rápidas por circuito** utilizando dados da API aberta **OpenF1**.
+Dashboard interativo multipágina de Fórmula 1 desenvolvido com **Streamlit**, utilizando dados oficiais da API aberta **OpenF1** para apresentar o resumo da última corrida, o panorama completo da temporada e as voltas mais rápidas por Grande Prêmio.
 
-Este projeto foi estruturado seguindo rigorosos padrões de engenharia de software: arquitetura em camadas (`src/` layout), validação estrita com Pydantic v2, testes unitários automatizados com cobertura $\ge 50\%$, linting com Ruff e documentação gerada via MkDocs Material.
+Este projeto foi estruturado seguindo rigorosos padrões de engenharia de software: arquitetura em camadas (`src/` layout), validação estrita com Pydantic v2, testes unitários automatizados com cobertura ≥ 50%, linting com Ruff, CI no GitHub Actions e documentação via MkDocs Material.
+
+---
+
+## 🧭 Páginas do Dashboard
+
+1. **🏁 Última Corrida:**
+   * Banner com identificação do Grande Prêmio, circuito, bandeira e data.
+   * Pódio visual com os 3 primeiros colocados.
+   * Destaques da corrida: volta mais rápida, maior velocidade, pitstop mais rápido e maior ganho de posições em relação à largada.
+   * Tabela completa de classificação (posição, piloto, nacionalidade com bandeira, equipe, largada, posições ganhas, tempo/diferença, pontos e situação — `Finalizou`, `DNF`, `DNS`, `DSQ`).
+   * Tabela Top 5 da classificação do campeonato de pilotos.
+2. **🏆 Resumo da Temporada:**
+   * KPIs: corridas realizadas/previstas, corridas sprint, vencedores diferentes e pontos do líder.
+   * Gráfico de barras horizontal com a pontuação dos pilotos exibindo sigla abreviada e bandeira da nacionalidade (colorido pela equipe oficial).
+   * Tabela de Grandes Prêmios e vencedores (GP, data, vencedor, nacionalidade e equipe).
+3. **⚡ Voltas Mais Rápidas:**
+   * Contabiliza exclusivamente Grandes Prêmios oficiais (exclui testes de pré-temporada, sprints e eventos cancelados).
+   * Resumo destacando quem obteve o maior número de voltas mais rápidas na temporada.
+   * Filtro configurável de sessões (**GP (Corrida)** por padrão, com opção de incluir **Classificação** e **Treino Livre**) e tabela com GP, piloto, nacionalidade, equipe e tempo de volta.
 
 ---
 
 ## 🚀 Tecnologias
 
 * **Python 3.14** (fixado em `.python-version`)
-* **Streamlit** — Interface web interativa e fluida
-* **Pydantic v2** — Validação e modelagem estrita de dados
-* **HTTPX** — Cliente HTTP resiliente para consumo da API OpenF1
-* **Pandas** — Manipulação e agregação de dados tabulares e gráficos
+* **Streamlit** — Interface web multipágina (`st.navigation`) com gráficos Vega-Lite
+* **Pydantic v2** — Validação e modelagem estrita dos payloads da OpenF1
+* **HTTPX** — Cliente HTTP resiliente com controle de rate limit e retry para `429`
+* **Pandas** — Preparação tabular de classificações e gráficos
 * **Poetry** — Gerenciador de dependências com ambiente isolado em `.venv`
-* **Pytest & Pytest-Cov** — Suíte de testes unitários com meta de cobertura $\ge 50\%$
-* **Ruff** — Linter e formatador de código único e de alta performance
+* **Pytest & Pytest-Cov** — Suíte de testes unitários com meta de cobertura ≥ 50%
+* **Ruff** — Linter e formatador único de alta performance
 * **MkDocs Material** — Documentação técnica estruturada
 
 ---
 
 ## 📁 Estrutura do Projeto
 
-O código-fonte segue a arquitetura em camadas desacoplada:
-
 ```text
 projeto_F1/
-├── .python-version               # Versão do Python fixada pelo pyenv
-├── pyproject.toml                # Configurações do Poetry, Ruff e Pytest
+├── .github/
+│   ├── actions/setup-poetry-env/ # Action composta de setup Python/Poetry + cache
+│   └── workflows/ci.yml          # Pipeline de CI (Ruff, Pytest e MkDocs)
+├── .python-version               # Versão do Python fixada
+├── pyproject.toml                # Configurações do Poetry, Taskipy, Ruff e Pytest
 ├── mkdocs.yml                    # Configuração da documentação MkDocs Material
-├── README.md                     # Apresentação do projeto e instruções
 ├── docs/                         # Documentação técnica navegável
-│   ├── index.md
-│   ├── arquitetura.md
-│   ├── api_openf1.md
-│   └── desenvolvimento.md
 ├── src/
 │   └── projeto_f1/
-│       ├── __init__.py
-│       ├── dashboard.py          # Aplicação Streamlit (Entry Point)
-│       ├── domain/               # Modelos Pydantic v2 e entidades
-│       │   ├── __init__.py
-│       │   ├── meeting.py
-│       │   ├── session.py
-│       │   ├── driver.py
-│       │   └── lap.py
-│       ├── ingestion/            # Clientes HTTP e integração com a OpenF1
-│       │   ├── __init__.py
-│       │   ├── client.py
-│       │   └── exceptions.py
-│       ├── processing/           # Regras de negócio, filtros e ranking
-│       │   ├── __init__.py
-│       │   ├── filters.py
-│       │   ├── ranking.py
-│       │   └── formatters.py
-│       └── utils/                # Configurações globais, constantes e logger
-│           ├── __init__.py
-│           ├── config.py
-│           └── logger.py
+│       ├── dashboard.py          # Entry point multipágina Streamlit
+│       ├── domain/               # Modelos Pydantic v2 (eventos, resultados e analytics)
+│       ├── ingestion/            # Cliente HTTP OpenF1 resiliente
+│       ├── processing/           # Regras de negócio (corrida, temporada e voltas rápidas)
+│       ├── ui/                   # Páginas, estilos, builders e loaders em cache
+│       └── utils/                # Configurações, logger e registro de nacionalidades
 └── tests/
-    ├── __init__.py
-    ├── conftest.py               # Fixtures de payloads e dados de mock
-    └── unit/
-        ├── __init__.py
-        ├── test_domain_models.py
-        ├── test_openf1_client.py
-        ├── test_lap_processing.py
-        └── test_formatters.py
+    ├── conftest.py
+    └── unit/                     # Suíte de testes unitários
 ```
-
----
-
-## ⚙️ Regras de Negócio e Funcionamento
-
-1. **Seleção de Pista e Ano:** O usuário escolhe a temporada (`2024`, `2023`) e o Grande Prêmio desejado.
-2. **Seleção da Sessão:** A aplicação consulta as sessões de pista disponíveis (`Qualifying`, `Race`, `Sprint`, `Practice`).
-3. **Coleta e Saneamento de Voltas:**
-   * Consulta todas as voltas registradas na sessão.
-   * Descarta voltas de saída dos boxes (`is_pit_out_lap == True`).
-   * Descarta voltas sem tempo registrado ou canceladas (`lap_duration is None` ou `<= 0`).
-4. **Enriquecimento com Dados dos Pilotos:** Associa o número do piloto aos seus dados cadastrais (nome completo, sigla oficial, escuderia e cor oficial normalizada).
-5. **Ranking Top 5:** Ordena as voltas por tempo de duração de forma ascendente e exibe as 5 melhores no padrão `M:SS.mmm` com detalhamento por setor (`S1`, `S2`, `S3`) e velocidade do *Speed Trap*.
 
 ---
 

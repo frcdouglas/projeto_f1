@@ -33,3 +33,13 @@ class Meeting(BaseModel):
     )
     gmt_offset: str | None = Field(default=None, description="Deslocamento GMT local")
     year: int | None = Field(default=None, description="Ano da temporada")
+    location: str | None = Field(default=None, description="Cidade/local do circuito")
+    country_flag: str | None = Field(
+        default=None, description="URL da bandeira oficial do país sede"
+    )
+    circuit_image: str | None = Field(
+        default=None, description="URL do traçado oficial do circuito"
+    )
+    is_cancelled: bool = Field(
+        default=False, description="Indica se o evento foi cancelado"
+    )
